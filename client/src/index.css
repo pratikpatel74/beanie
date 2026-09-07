@@ -26,7 +26,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body, #root {
-  height: 100%;
+  height: 100vh;    /* fallback — older browsers */
+  height: 100dvh;   /* dynamic viewport — accounts for Android Chrome UI */
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -36,7 +37,8 @@ html, body, #root {
 
 /* ── App shell ─────────────────────────────────────────────────────────────── */
 .app {
-  height: 100%;
+  height: 100vh;    /* fallback */
+  height: 100dvh;   /* dynamic viewport */
   display: flex;
   flex-direction: column;
   max-width: 430px;
