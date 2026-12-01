@@ -148,6 +148,14 @@ module.exports = function registerHandlers(io, socket) {
       let g = rm.getRoom(roomCode);
       if (!g || g.status !== STATUS.PLAYING || g.isPaused) return;
 
+      // Nobody connected: keep the timer running but skip the forced move.
+      // No save to Redis and no touchRoom, so abandoned games stop writing
+      // and the hourly idle cleanup removes them after 24 h.
+      if (!g.players.some(p => playerToSocket.has(p.id))) {
+        resetTimer(roomCode, g);
+        return;
+      }
+
       let cp = g.players[g.currentPlayerIndex];
       if (!cp) return;
 
